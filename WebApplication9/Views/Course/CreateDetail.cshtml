@@ -1,0 +1,50 @@
+﻿@model WebApplication9.Models.CourseDetailDto
+@{
+    ViewData["Title"] = "Add Course Detail";
+    Layout = "_Layout";
+}
+
+<div class="container py-5">
+    <h2 class="text-primary mb-4">Add New Course Detail</h2>
+
+    <form asp-action="CreateDetail" method="post">
+        <input type="hidden" asp-for="CourseId" />
+
+        <div class="mb-3">
+            <label asp-for="Title" class="form-label"></label>
+            <input asp-for="Title" class="form-control" />
+            <span asp-validation-for="Title" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Image" class="form-label"></label>
+            <input asp-for="Image" class="form-control" />
+            <span asp-validation-for="Image" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Description" class="form-label"></label>
+            <textarea asp-for="Description" class="form-control"></textarea>
+            <span asp-validation-for="Description" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Trainer" class="form-label"></label>
+            <input asp-for="Trainer" class="form-control" />
+            <span asp-validation-for="Trainer" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Date" class="form-label"></label>
+            <input asp-for="Date" type="date" class="form-control" />
+            <span asp-validation-for="Date" class="text-danger"></span>
+        </div>
+
+        <button type="submit" class="btn btn-success">Save</button>
+        <a asp-action="Details" asp-route-id="@Model.CourseId" class="btn btn-secondary">Cancel</a>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

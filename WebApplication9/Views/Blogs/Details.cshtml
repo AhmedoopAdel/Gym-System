@@ -1,0 +1,69 @@
+﻿@model WebApplication9.Models.Blog
+
+@{
+    ViewData["Title"] = @Model.Title + " | Blog Details";
+    Layout = "_Layout";
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+
+            <!-- عنوان المقال -->
+            <h1 class="mb-3 text-primary fw-bold text-center">@Model.Title</h1>
+
+            <!-- بيانات الكاتب والتاريخ -->
+            <div class="d-flex justify-content-center align-items-center mb-4 text-muted">
+                <i class="fa fa-user me-2 text-primary"></i>
+                <span class="me-3">@Model.Author</span>
+                <i class="fa fa-calendar me-2 text-primary"></i>
+                <span>@Model.Date.ToString("dd MMM yyyy")</span>
+            </div>
+
+            <!-- صورة المقال -->
+            @if (!string.IsNullOrEmpty(Model.ImageUrl))
+            {
+                <div class="text-center mb-4">
+                    <img src="@Model.ImageUrl" class="img-fluid rounded shadow-sm" alt="@Model.Title" style="max-height: 450px; object-fit: cover;" />
+                </div>
+            }
+
+            <!-- وصف المقال -->
+            <div class="blog-description fs-5 lh-lg text-secondary mb-5">
+                @Html.Raw(Model.Description)
+            </div>
+
+            <!-- أزرار التحكم -->
+            <div class="d-flex justify-content-between mt-5">
+                <a asp-action="Index" class="btn btn-outline-secondary">
+                    <i class="fa fa-arrow-left me-2"></i>Back to Blogs
+                </a>
+
+                <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">
+                    <i class="fa fa-edit me-2"></i>Edit Blog
+                </a>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- بعض التحسينات الشكلية -->
+<style>
+    .blog-description p {
+        margin-bottom: 1rem;
+    }
+
+    .blog-description img {
+        max-width: 100%;
+        border-radius: 10px;
+        margin: 15px 0;
+    }
+
+    .blog-description h2,
+    .blog-description h3 {
+        color: #0d6efd;
+        margin-top: 1.5rem;
+        margin-bottom: 1rem;
+    }
+</style>

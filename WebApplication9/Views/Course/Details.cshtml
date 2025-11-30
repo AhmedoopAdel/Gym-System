@@ -1,0 +1,94 @@
+﻿@model WebApplication9.Models.Course
+
+@{
+    ViewData["Title"] = @Model.Title + " Details";
+    Layout = "_Layout";
+}
+
+<div class="container py-5">
+    <h2 class="text-center text-primary mb-5">@Model.Title</h2>
+
+    <div class="text-center mb-5">
+        <img src="@Model.IconImage" class="img-fluid rounded shadow" style="max-width: 250px;" />
+
+        <div class="d-flex justify-content-center m-3 align-items-center">
+            <img src="@Model.TrainerImage"
+                 alt="@Model.TrainerName"
+                 class="rounded-circle me-2"
+                 style="width:40px; height:40px; object-fit:cover;">
+            <p class="mb-0 fw-semibold">@Model.TrainerName</p>
+        </div>
+
+        <p class="mt-2">@Model.Description</p>
+    </div>
+
+    <h3 class="text-secondary mb-4">Workouts / Course Details</h3>
+
+    <div class="text-end mb-4">
+        <a href="@Url.Action("CreateDetail", "Course", new { courseId = Model.Id })"
+           class="btn btn-primary">
+            <i class="fa fa-plus me-2"></i> Add Course Detail
+        </a>
+    </div>
+
+    <div class="row">
+        @foreach (var detail in Model.CourseDetails)
+        {
+            <div class="col-md-4 mb-4">
+                <div class="blog-item wow fadeInUp h-100" data-wow-delay="0.2s">
+                    <div class="blog-img p-4 pb-0">
+                        <img src="@detail.Image" class="img-fluid w-100 rounded" alt="">
+                    </div>
+                    <div class="blog-content p-4">
+                        <div class="blog-comment d-flex justify-content-between py-2 px-3 mb-4">
+                            <div class="small">
+                                <span class="fa fa-user text-primary me-2"></span> @detail.Trainer
+                            </div>
+                            <div class="small">
+                                <span class="fa fa-calendar text-primary me-2"></span> @detail.Date.ToString("dd MMM yyyy")
+                            </div>
+                        </div>
+
+                        <a href="#" class="h4 d-inline-block mb-3">@detail.Title</a>
+
+                        <p class="mb-3 description" data-fulltext="@detail.Description">
+                            @{
+                                var words = detail.Description.Split(' ');
+                                if (words.Length > 25)
+                                {
+                                    var shortText = string.Join(' ', words.Take(25)) + "...";
+                                    <text>@shortText <a href="javascript:void(0);" class="read-more text-primary">Read more</a></text>
+                                }
+                                else
+                                {
+                                    @detail.Description
+                                }
+                            }
+                        </p>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        document.querySelectorAll(".read-more").forEach(btn => {
+            btn.addEventListener("click", function () {
+                const paragraph = this.closest(".description");
+                const fullText = paragraph.getAttribute("data-fulltext");
+
+                if (this.innerText === "Read more") {
+                    paragraph.innerHTML = fullText + ' <a href="javascript:void(0);" class="read-more text-primary">Read less</a>';
+                } else {
+                    const words = fullText.split(' ');
+                    const shortText = words.slice(0, 25).join(' ') + '... <a href="javascript:void(0);" class="read-more text-primary">Read more</a>';
+                    paragraph.innerHTML = shortText;
+                }
+
+                paragraph.querySelector(".read-more").addEventListener("click", arguments.callee);
+            });
+        });
+    });
+</script>
